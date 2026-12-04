@@ -7,18 +7,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --primario: #1e3a5f;
-  --primario-oscuro: #142740;
-  --secundario: #c85a32;
-  --secundario-oscuro: #a84724;
-  --suave: #eef3f8;
-  --fondo: #f4f6f8;
-  --fondo-card: #ffffff;
-  --texto: #1e242b;
-  --texto-claro: #545e68;
+  --primario: #1f332d;
+  --primario-oscuro: #13211d;
+  --secundario: #d4a24c;
+  --secundario-oscuro: #b38433;
+  --suave: #253b34;
+  --fondo: #121c19;
+  --fondo-card: #1b2824;
+  --texto: #f2f5f3;
+  --texto-claro: #a9b8b2;
   --verde: #25D366;
-  --rojo: #c62828;
-  --borde: #d8e0e8;
+  --rojo: #e05252;
+  --borde: #2d423b;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: Arial, sans-serif; color: var(--texto); background-color: var(--fondo); }
@@ -34,107 +34,107 @@ body { font-family: Arial, sans-serif; color: var(--texto); background-color: va
 .animar-scroll.visible { opacity:1; transform:translateY(0); }
 
 /* HEADER */
-header { background: #ffffff; border-bottom: 4px solid var(--primario); padding-bottom: 24px; position: relative; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+header { background: var(--fondo-card); border-bottom: 3px solid var(--secundario); padding-bottom: 24px; position: relative; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
 .logo-container { display:flex; align-items:center; justify-content:center; gap:24px; padding-top:26px; flex-wrap:wrap; }
-.logo-carita { width:90px; height:90px; object-fit:contain; border-radius:12px; border:2px solid var(--primario); box-shadow:0 4px 14px rgba(30,58,95,0.12); flex-shrink:0; }
+.logo-carita { width:90px; height:90px; object-fit:contain; border-radius:12px; border:2px solid var(--secundario); box-shadow:0 4px 16px rgba(0,0,0,0.35); flex-shrink:0; }
 .logo-titulo { text-align:left; }
-.logo-titulo h1 { margin:0; color:var(--primario); letter-spacing:4px; font-size:36px; font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; }
+.logo-titulo h1 { margin:0; color:#ffffff; letter-spacing:4px; font-size:36px; font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; }
 .logo-titulo .tagline { color:var(--secundario); font-size:13px; letter-spacing:2px; margin:5px 0 0 0; text-transform:uppercase; font-family:'Oswald',sans-serif; font-weight:700; }
 @media(max-width:520px) { .logo-container { flex-direction:column; gap:10px; } .logo-carita { width:75px; height:75px; } .logo-titulo h1 { font-size:26px; letter-spacing:2px; } .logo-titulo { text-align:center; } }
 .visitas { text-align:center; color:var(--texto-claro); font-size:12px; margin:10px 0 0 0; }
 .botones-header { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:14px 20px 0 20px; }
 .btn-header { padding:10px 26px; border-radius:6px; font-size:14px; font-weight:bold; cursor:pointer; letter-spacing:1px; transition:0.3s; text-transform:uppercase; border:none; }
-.btn-suscribir { background:var(--primario); color:white; border:none; }
-.btn-suscribir:hover { background:var(--primario-oscuro); }
-.btn-compartir-header { background:transparent; border:2px solid var(--secundario); color:var(--secundario); }
-.btn-compartir-header:hover { background:var(--secundario); color:white; }
+.btn-suscribir { background:var(--secundario); color:#121c19; border:none; }
+.btn-suscribir:hover { background:var(--secundario-oscuro); color:#ffffff; }
+.btn-compartir-header { background:transparent; border:1.5px solid var(--secundario); color:var(--secundario); }
+.btn-compartir-header:hover { background:var(--suave); color:#ffffff; }
 .mensaje-suscripcion { display:none; text-align:center; color:var(--texto); font-size:14px; margin:12px 20px; padding:16px 20px; border:1px solid var(--borde); border-radius:8px; background:var(--suave); animation:fadeIn 0.5s ease; }
 .btn-ws-confirmar { display:inline-block; margin-top:12px; background:var(--verde); color:white; padding:10px 24px; border-radius:6px; font-size:14px; font-weight:bold; text-decoration:none; transition:0.3s; }
 .btn-ws-confirmar:hover { background:#1ebe5d; }
 .subtitulos { text-align:center; margin:18px 0 0 0; }
-.subtitulos h2 { color:var(--primario); font-size:17px; margin:4px 0; text-transform:uppercase; letter-spacing:2px; font-weight:bold; }
+.subtitulos h2 { color:#ffffff; font-size:17px; margin:4px 0; text-transform:uppercase; letter-spacing:2px; font-weight:bold; }
 .subtitulos h3 { color:var(--texto-claro); font-size:13px; margin:4px 0; font-weight:normal; letter-spacing:1px; }
 
 /* BUSCADOR */
-.buscador-container { padding:20px 8%; background:#ffffff; border-bottom:1px solid var(--borde); }
+.buscador-container { padding:20px 8%; background:#17231f; border-bottom:1px solid var(--borde); }
 .buscador-wrap { position:relative; max-width:540px; margin:0 auto; }
-.buscador-wrap input { width:100%; padding:14px 20px; border-radius:8px; border:2px solid var(--borde); background:#fcfdfe; color:var(--texto); font-size:15px; outline:none; transition:0.3s; }
-.buscador-wrap input::placeholder { color:#8c96a0; }
-.buscador-wrap input:focus { border-color:var(--primario); box-shadow:0 0 0 3px rgba(30,58,95,0.12); }
+.buscador-wrap input { width:100%; padding:14px 20px; border-radius:8px; border:1.5px solid var(--borde); background:var(--fondo-card); color:var(--texto); font-size:15px; outline:none; transition:0.3s; }
+.buscador-wrap input::placeholder { color:#7d918a; }
+.buscador-wrap input:focus { border-color:var(--secundario); box-shadow:0 0 0 3px rgba(212,162,76,0.2); }
 .buscador-resultado { text-align:center; color:var(--texto-claro); font-size:13px; margin-top:8px; }
 .btn-limpiar { display:none; margin:8px auto 0 auto; background:transparent; border:1px solid var(--borde); color:var(--texto-claro); padding:5px 16px; border-radius:20px; cursor:pointer; font-size:13px; transition:0.3s; }
-.btn-limpiar:hover { border-color:var(--primario); color:var(--primario); }
+.btn-limpiar:hover { border-color:var(--secundario); color:#ffffff; }
 
 /* BANNER ARTICULO INDIVIDUAL */
 .banner-unico { display:none; text-align:center; padding:18px 8% 0 8%; background:var(--fondo); }
-.banner-unico a { display:inline-block; background:var(--primario); color:white; text-decoration:none; padding:12px 24px; border-radius:6px; font-weight:bold; font-size:14px; text-transform:uppercase; transition:0.3s; }
-.banner-unico a:hover { background:var(--primario-oscuro); }
+.banner-unico a { display:inline-block; background:var(--secundario); color:#121c19; text-decoration:none; padding:12px 24px; border-radius:6px; font-weight:bold; font-size:14px; text-transform:uppercase; transition:0.3s; }
+.banner-unico a:hover { background:var(--secundario-oscuro); color:#ffffff; }
 
 /* PRODUCTOS */
 .productos { display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; padding:30px 8%; background:var(--fondo); }
 .productos.unico { grid-template-columns:minmax(0,420px); justify-content:center; }
-.producto { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:12px; padding:20px; position:relative; transition:all 0.3s; border:1px solid var(--borde); border-radius:12px; background:var(--fondo-card); box-shadow:0 3px 10px rgba(30,58,95,0.05); }
-.producto:hover { box-shadow:0 8px 24px rgba(30,58,95,0.12); border-color:var(--primario); transform:translateY(-2px); }
+.producto { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:12px; padding:20px; position:relative; transition:all 0.3s; border:1px solid var(--borde); border-radius:12px; background:var(--fondo-card); box-shadow:0 4px 14px rgba(0,0,0,0.25); }
+.producto:hover { box-shadow:0 8px 24px rgba(0,0,0,0.38); border-color:var(--secundario); transform:translateY(-2px); }
 .producto-img-wrap { width:100%; max-width:240px; flex-shrink:0; }
 .producto-img-wrap img { width:100%; border-radius:10px; cursor:pointer; transition:transform 0.3s; display:block; border:1px solid var(--borde); }
 .producto-img-wrap img:hover { transform:scale(1.03); }
 .info { flex:1; text-align:center; width:100%; }
 .info h3 { margin:0 0 8px 0; font-size:13px; color:var(--texto); text-transform:uppercase; letter-spacing:0.5px; line-height:1.4; min-height:38px; display:flex; align-items:center; justify-content:center; }
-.precio { font-size:26px; font-weight:900; color:var(--primario); margin:6px 0; }
-.stock { font-size:12px; color:#1b6b3a; font-weight:bold; margin:3px 0; background:#e6f4ec; border-radius:20px; padding:3px 10px; display:inline-block; }
+.precio { font-size:26px; font-weight:900; color:var(--secundario); margin:6px 0; }
+.stock { font-size:12px; color:#6ee7a0; font-weight:bold; margin:3px 0; background:rgba(37,211,102,0.12); border:1px solid rgba(37,211,102,0.25); border-radius:20px; padding:3px 10px; display:inline-block; }
 .envio-info { font-size:12px; color:var(--texto-claro); margin:6px 0 2px 0; }
-.envio-coordinar { font-size:12px; font-weight:bold; color:var(--secundario); margin:4px 0 10px 0; background:#fdf1ec; border:1px solid #f3d2c5; border-radius:20px; padding:4px 12px; display:inline-block; }
+.envio-coordinar { font-size:12px; font-weight:bold; color:#ebd097; margin:4px 0 10px 0; background:rgba(212,162,76,0.14); border:1px solid rgba(212,162,76,0.32); border-radius:20px; padding:4px 12px; display:inline-block; }
 .botones-producto { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:8px; width:100%; }
 .btn-consultar, .btn-comprar, .btn-video { padding:10px 14px; border-radius:6px; font-weight:bold; cursor:pointer; transition:0.3s; font-size:12px; text-transform:uppercase; flex:1; min-width:85px; text-align:center; }
-.btn-consultar { background:var(--suave); border:1.5px solid var(--primario); color:var(--primario); }
-.btn-consultar:hover { background:var(--primario); color:#ffffff; }
-.btn-comprar { background:var(--secundario); border:none; color:white; }
-.btn-comprar:hover { background:var(--secundario-oscuro); }
-.btn-video { border:1.5px solid var(--rojo); color:var(--rojo); text-decoration:none; display:flex; align-items:center; justify-content:center; background:transparent; }
+.btn-consultar { background:var(--suave); border:1.5px solid #3f5c52; color:#ffffff; }
+.btn-consultar:hover { background:#314d44; }
+.btn-comprar { background:var(--secundario); border:none; color:#121c19; }
+.btn-comprar:hover { background:var(--secundario-oscuro); color:#ffffff; }
+.btn-video { border:1.5px solid var(--rojo); color:#ff8a8a; text-decoration:none; display:flex; align-items:center; justify-content:center; background:transparent; }
 .btn-video:hover { background:var(--rojo); color:white; }
 .carrusel img { display:none; }
 .carrusel img.activa { display:block; }
 .carrusel-dots { text-align:center; margin-top:6px; }
-.carrusel-dots span { display:inline-block; width:8px; height:8px; border-radius:50%; background:#c5ced6; margin:0 3px; cursor:pointer; transition:0.3s; }
-.carrusel-dots span.activo { background:var(--primario); }
+.carrusel-dots span { display:inline-block; width:8px; height:8px; border-radius:50%; background:#486158; margin:0 3px; cursor:pointer; transition:0.3s; }
+.carrusel-dots span.activo { background:var(--secundario); }
 @media(max-width:850px) { .productos { padding:20px 4%; gap:15px; } }
 @media(max-width:600px) { .productos { grid-template-columns:1fr; } .productos.unico { grid-template-columns:1fr; } .producto-img-wrap { max-width:100%; } }
 .no-resultados { text-align:center; color:var(--texto-claro); padding:40px; font-size:16px; grid-column:1/-1; }
-.paginacion { text-align:center; padding:28px 0; background:#fff; border-top:1px solid var(--borde); border-bottom:1px solid var(--borde); }
-.paginacion button { background:transparent; border:2px solid var(--primario); color:var(--primario); padding:10px 18px; margin:0 4px; border-radius:6px; font-weight:bold; cursor:pointer; transition:0.3s; font-size:15px; }
-.paginacion button:hover, .paginacion button.active { background:var(--primario); color:white; }
-.resenas { padding:50px 8%; background:#fff; border-top:4px solid var(--primario); }
-.resenas h2 { color:var(--primario); text-align:center; margin-bottom:30px; font-size:22px; text-transform:uppercase; letter-spacing:2px; }
+.paginacion { text-align:center; padding:28px 0; background:var(--fondo-card); border-top:1px solid var(--borde); border-bottom:1px solid var(--borde); }
+.paginacion button { background:transparent; border:1.5px solid var(--borde); color:var(--texto); padding:10px 18px; margin:0 4px; border-radius:6px; font-weight:bold; cursor:pointer; transition:0.3s; font-size:15px; }
+.paginacion button:hover, .paginacion button.active { background:var(--secundario); border-color:var(--secundario); color:#121c19; }
+.resenas { padding:50px 8%; background:#17231f; border-top:3px solid var(--borde); }
+.resenas h2 { color:#ffffff; text-align:center; margin-bottom:30px; font-size:22px; text-transform:uppercase; letter-spacing:2px; }
 .resenas-grid { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
-.resena { background:var(--fondo); border:1px solid var(--borde); border-radius:10px; padding:24px; max-width:300px; flex:1; min-width:220px; transition:0.3s; }
-.resena:hover { border-color:var(--primario); box-shadow:0 4px 16px rgba(30,58,95,0.08); }
+.resena { background:var(--fondo-card); border:1px solid var(--borde); border-radius:10px; padding:24px; max-width:300px; flex:1; min-width:220px; transition:0.3s; }
+.resena:hover { border-color:var(--secundario); box-shadow:0 4px 16px rgba(0,0,0,0.28); }
 .resena-estrellas { color:var(--secundario); font-size:18px; margin-bottom:10px; }
 .resena-texto { color:var(--texto-claro); font-size:14px; font-style:italic; margin-bottom:12px; line-height:1.6; }
-.resena-autor { color:var(--primario); font-size:13px; font-weight:bold; }
+.resena-autor { color:#ffffff; font-size:13px; font-weight:bold; }
 .lightbox { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:9999; align-items:center; justify-content:center; }
 .lightbox.activo { display:flex; }
-.lightbox img { max-width:92%; max-height:88vh; border-radius:10px; border:2px solid #ffffff; }
+.lightbox img { max-width:92%; max-height:88vh; border-radius:10px; border:2px solid var(--secundario); }
 .lightbox-cerrar { position:absolute; top:18px; right:24px; font-size:38px; color:white; cursor:pointer; font-weight:bold; }
 
-/* FOOTER CON BUEN CONTRASTE */
-footer { background:var(--primario); color:#ffffff; padding:50px 20px; text-align:center; border-top:4px solid var(--secundario); }
+/* FOOTER */
+footer { background:#0c1311; color:#ffffff; padding:50px 20px; text-align:center; border-top:3px solid var(--secundario); }
 footer h3 { color:#ffffff; margin:0 0 5px 0; font-size:20px; letter-spacing:2px; }
-footer p { color:#f1f5f9; font-size:14px; margin:6px 0; }
+footer p { color:#e6efec; font-size:14px; margin:6px 0; }
 footer a { color:#ffffff; text-decoration:none; font-weight:bold; transition:0.3s; }
-footer a:hover { color:#ffd3c2; text-decoration:underline; }
-footer hr { border:none; border-top:1px solid rgba(255,255,255,0.22); margin:20px 0; }
+footer a:hover { color:var(--secundario); text-decoration:underline; }
+footer hr { border:none; border-top:1px solid var(--borde); margin:20px 0; }
 .redes-footer { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
-.red-pill { display:inline-block; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.35); color:#ffffff; padding:8px 16px; border-radius:20px; font-size:13px; }
-.red-pill:hover { background:#ffffff; color:var(--primario); text-decoration:none; }
+.red-pill { display:inline-block; background:var(--fondo-card); border:1px solid var(--borde); color:#ffffff; padding:8px 16px; border-radius:20px; font-size:13px; }
+.red-pill:hover { background:var(--secundario); border-color:var(--secundario); color:#121c19; text-decoration:none; }
 
 .boton-flotante { position:fixed; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:1000; text-decoration:none; transition:transform 0.3s, box-shadow 0.3s; }
 .boton-flotante:hover { transform:scale(1.12); }
-.boton-whatsapp { background:var(--verde); right:25px; bottom:25px; box-shadow:0 4px 15px rgba(37,211,102,0.4); }
-.boton-mercado { background:var(--secundario); left:25px; bottom:25px; font-size:13px; font-weight:900; color:#ffffff; letter-spacing:1px; box-shadow:0 4px 15px rgba(200,90,50,0.38); }
-.boton-arriba { background:var(--primario); left:50%; bottom:25px; transform:translateX(-50%); display:none; font-size:22px; color:white; font-weight:bold; border:1.5px solid rgba(255,255,255,0.3); box-shadow:0 4px 15px rgba(0,0,0,0.22); }
+.boton-whatsapp { background:var(--verde); right:25px; bottom:25px; box-shadow:0 4px 15px rgba(37,211,102,0.35); }
+.boton-mercado { background:var(--secundario); left:25px; bottom:25px; font-size:13px; font-weight:900; color:#121c19; letter-spacing:1px; box-shadow:0 4px 15px rgba(212,162,76,0.35); }
+.boton-arriba { background:var(--fondo-card); left:50%; bottom:25px; transform:translateX(-50%); display:none; font-size:22px; color:white; font-weight:bold; border:1.5px solid var(--borde); box-shadow:0 4px 15px rgba(0,0,0,0.35); }
 .boton-arriba.visible { display:flex; }
 .boton-arriba:hover { transform:translateX(-50%) scale(1.12); }
-.toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:var(--primario); color:white; padding:10px 24px; border-radius:25px; font-size:14px; font-weight:bold; z-index:9999; display:none; animation:fadeIn 0.3s ease; }
+.toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:var(--secundario); color:#121c19; padding:10px 24px; border-radius:25px; font-size:14px; font-weight:bold; z-index:9999; display:none; animation:fadeIn 0.3s ease; }
 .toast.visible { display:block; }
 </style>
 </head>
@@ -203,9 +203,9 @@ footer hr { border:none; border-top:1px solid rgba(255,255,255,0.22); margin:20p
 </section>
 <footer>
   <div style="max-width:600px;margin:0 auto;">
-    <img src="logovac.jpg" alt="VAC Multimarca" style="width:70px;border-radius:10px;border:2px solid rgba(255,255,255,0.4);margin-bottom:12px;">
+    <img src="logovac.jpg" alt="VAC Multimarca" style="width:70px;border-radius:10px;border:2px solid var(--secundario);margin-bottom:12px;">
     <h3>VAC MULTIMARCA</h3>
-    <p style="color:#e2e8f0;font-size:14px;margin:0 0 20px 0;">Somos fabricantes con mas de 10 anos en el rubro</p>
+    <p style="color:#c8d6d1;font-size:14px;margin:0 0 20px 0;">Somos fabricantes con mas de 10 anos en el rubro</p>
     <hr>
     <p><a href="tel:+5491163824585">11 6382-4585</a></p>
     <p><a href="mailto:vacmultimarca@gmail.com">vacmultimarca@gmail.com</a></p>
@@ -217,8 +217,8 @@ footer hr { border:none; border-top:1px solid rgba(255,255,255,0.22); margin:20p
       <a href="https://www.tiktok.com/@vacmultimarca" target="_blank" class="red-pill">TikTok: @vacmultimarca</a>
     </div>
     <hr>
-    <p style="color:#e2e8f0;font-size:13px;">Pagos seguros con Mercado Pago &bull; Envios por Correo Argentino coordinados por WhatsApp</p>
-    <p style="color:#cbd5e1;font-size:12px;margin-top:16px;">2026 VAC Multimarca - Todos los derechos reservados</p>
+    <p style="color:#c8d6d1;font-size:13px;">Pagos seguros con Mercado Pago &bull; Envios por Correo Argentino coordinados por WhatsApp</p>
+    <p style="color:#8fa39c;font-size:12px;margin-top:16px;">2026 VAC Multimarca - Todos los derechos reservados</p>
   </div>
 </footer>
 <a href="https://wa.me/5491163824585?text=Hola,%20te%20consulto%20desde%20la%20web%20VAC%20Multimarca" target="_blank" class="boton-flotante boton-whatsapp">
@@ -269,7 +269,6 @@ var productos = [
   { id: 30, nombre: "KIT 1 RED PULPO 40X40 2 TENSORES DE 6MM X 1 METRO", imagenes: ["kitred40x40+2tensoresx1metro1.jpg","kitred40x40+2tensoresx1metro2.jpg","kitred40x40+2tensoresx1metro3.jpg"], precio: "$19.800", link: "https://mpago.la/1yFVFmE", video: "https://www.youtube.com/shorts/-cNPiRtgeIY" },
   { id: 31, nombre: "2 CINTAS DE AMARRE P40MM 2 TRAMOS X 1,5 METROS", imagenes: ["2cintasdeamarrep40mm2tramosx1,5metros.jpg"], precio: "$11.158", link: "https://mpago.la/2hBmTJh" },
   { id: 32, nombre: "2 CINTAS DE AMARRE P25MM 2 TRAMOS HEBILLA DE ATRAQUE X 2 METROS", imagenes: ["2CINTASDEAMARREP25MMX2TRAMOSX2METROS.jpg"], precio: "$21.500", link: "https://mpago.la/1Y1cCBp" },
-  { id: 33, nombre: "1 PARRILLA KTM 200 OK", imagenes: ["ktm200.jpg"], precio: "$85.400", link: "https://mpago.la/2MAjEMN" },
   { id: 34, nombre: "2 CINTA CINTAS DE AMARRE P25MM X 2 METROS", imagen: "cintap25mmx2metros.jpg", precio: "$9313", link: "https://mpago.la/2aBDTEd" }
 ];
 var productosPorPagina = 16;
