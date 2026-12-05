@@ -94,6 +94,8 @@ header { background: var(--fondo-card); border-bottom: 3px solid var(--secundari
 .btn-comprar:hover { background:var(--secundario-oscuro); color:#ffffff; }
 .btn-video { border:1.5px solid var(--rojo); color:#ff8a8a; text-decoration:none; display:flex; align-items:center; justify-content:center; background:transparent; }
 .btn-video:hover { background:var(--rojo); color:white; }
+.btn-compartir-prod { width:38px; height:38px; border-radius:6px; border:1.5px solid var(--secundario); background:transparent; color:var(--secundario); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:0.3s; flex-shrink:0; }
+.btn-compartir-prod:hover { background:var(--secundario); color:#121c19; }
 .carrusel img { display:none; }
 .carrusel img.activa { display:block; }
 .carrusel-dots { text-align:center; margin-top:6px; }
@@ -286,6 +288,8 @@ var productos = [
 ];
 var productosPorPagina = 16;
 var paginaActual = 1;
+var ICONO_COMPARTIR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>';
+
 function activarScroll() {
   var el = document.querySelectorAll(".animar-scroll");
   for (var i=0;i<el.length;i++) { var r=el[i].getBoundingClientRect(); if(r.top<window.innerHeight-60) el[i].classList.add("visible"); }
@@ -334,6 +338,46 @@ function buscarPorId(id) {
 function linkProducto(p) {
   return BASE_URL+"?producto="+p.id;
 }
+function copiarTextoFallback(texto, mensajeToast) {
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(function(){
+      mostrarToast(mensajeToast);
+    }).catch(function(){
+      window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
+    });
+  } else {
+    var aux=document.createElement("textarea");
+    aux.value=texto;
+    document.body.appendChild(aux);
+    aux.select();
+    try {
+      document.execCommand("copy");
+      mostrarToast(mensajeToast);
+    } catch(e) {
+      window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
+    }
+    document.body.removeChild(aux);
+  }
+}
+function compartirProducto(id) {
+  var p=buscarPorId(id);
+  if(!p) return;
+  var url=linkProducto(p);
+  var texto=p.nombre+(p.precio?" - "+p.precio:"")+" - VAC Multimarca: "+url;
+  if(navigator.share){
+    navigator.share({
+      title:p.nombre+" - VAC Multimarca",
+      text:p.nombre+(p.precio?" - "+p.precio:""),
+      url:url
+    }).catch(function(err){
+      if(err && err.name!=="AbortError"){
+        copiarTextoFallback(texto,"Enlace del producto copiado");
+      }
+    });
+  } else {
+    copiarTextoFallback(texto,"Enlace del producto copiado");
+  }
+}
 function crearTarjeta(p) {
   var div=document.createElement("div");
   div.className="producto animar-scroll";
@@ -356,6 +400,7 @@ function crearTarjeta(p) {
     +'<button class="btn-consultar" onclick="consultarProducto('+p.id+')">Consultar</button>'
     +(p.link?'<button class="btn-comprar" onclick="window.open(\''+p.link+'\',\'_blank\')">Comprar</button>':'')
     +(p.video?'<a class="btn-video" href="'+p.video+'" target="_blank">Video</a>':'')
+    +'<button type="button" class="btn-compartir-prod" title="Compartir producto" aria-label="Compartir producto" onclick="compartirProducto('+p.id+')">'+ICONO_COMPARTIR+'</button>'
     +'</div>';
   div.innerHTML=imgHTML+'<div class="info"><h3>'+p.nombre+'</h3>'+infoComun+botones+'</div>';
   return div;
