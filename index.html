@@ -366,7 +366,7 @@ function compartirProducto(id) {
   var texto=p.nombre+(p.precio?" - "+p.precio:"")+" - VAC Multimarca: "+url;
   if(navigator.share){
     navigator.share({
-      title:p.nombre+" - VAC Multimarca",
+      title:p.nombre+(p.precio?" - "+p.precio:"")+" | VAC Multimarca",
       text:p.nombre+(p.precio?" - "+p.precio:""),
       url:url
     }).catch(function(err){
@@ -479,7 +479,7 @@ function mostrarProductoUnico() {
   document.getElementById("bannerUnico").style.display="block";
   document.getElementById("buscadorContainer").style.display="none";
   document.getElementById("paginacion").style.display="none";
-  document.title=p.nombre+" - VAC Multimarca";
+  document.title=p.nombre+(p.precio?" - "+p.precio:"")+" | VAC Multimarca";
   iniciarCarruseles();
   return true;
 }
